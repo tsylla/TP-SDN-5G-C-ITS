@@ -7,7 +7,8 @@ Travaux pratiques sur les réseaux ad hoc véhiculaires (VANETs) par couplage **
 ## Res
 
 * **Hasnaa Aniss** - hasnaa.aniss@univ-eiffel.fr
-* **Tidiane Sylla** - tidiane.sylla@univ-eiffel.fr
+* **Tidiane Sylla** - tidiane.sylla@univ-eiffel.fr 
+
 Les rapports de TP sont à envoyer à la fin du TP à M. Sylla.
 
 ## Objectifs pédagogiques
