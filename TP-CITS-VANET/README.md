@@ -2,11 +2,17 @@
 
 Travaux pratiques sur les réseaux ad hoc véhiculaires (VANETs) par couplage **SUMO / OMNeT++** (Veins + INET), sur un scénario urbain réel : un quartier de **Mérignac** (Gironde).
 
-> Statut : prêt pour les séances. Fiches rédigées, simulations validées sur la VM, campagne complète calculée (60 runs).
+> Dept Télécom, S9 RSC 2026 - 2027
+
+## Res
+
+* **Hasnaa Aniss** - [@Email](tidiane.sylla@univ-eiffel.fr)
+* **Tidiane Sylla** - [@Email](tidiane.sylla@univ-eiffel.fr)
+Les rapports de TP sont à envoyer à la fin du TP à M. Sylla.
 
 ## Objectifs pédagogiques
 
-À l'issue du TP, l'étudiant est capable de :
+À l'issue du TP, vous serez capable de :
 
 1. Exploiter des traces de mobilité issues d'un simulateur de trafic (SUMO) pour caractériser un réseau véhiculaire : densité, durée de vie des liens V2V.
 2. Mettre en œuvre une simulation couplée trafic / réseau (SUMO + OMNeT++ via TraCI) et en piloter une campagne paramétrée.
@@ -60,27 +66,14 @@ DSDV remplace OLSR, dont l'implémentation INETMANET plante en cours de simulati
 ```
 tp-cits-vanet/
 ├── README.md
-├── maj_tp.sh                 Mise à jour du dossier sur la VM depuis la dernière archive .zip
 ├── docs/                     Fiches étudiantes (une par partie)
-├── enseignant/               Construction de la VM, notes de correction
 ├── scenario/merignac/        Génération du scénario SUMO (OSM vers SUMO)
 ├── simulations/              Configurations OMNeT++, moniteur, scripts de lancement
-├── analyse/                  Scripts Python d'analyse                       [à venir]
-└── resultats-precalcules/    Campagne complète fournie aux étudiants         [à venir]
+├── analyse/                  Scripts Python d'analyse                      
+└── resultats-precalcules/    Campagne complète fournie aux élèves         
 ```
 
 ## Données cartographiques
 
 Le réseau routier et les bâtiments proviennent d'OpenStreetMap, © les contributeurs d'OpenStreetMap, sous licence ODbL.
-
-## Mettre à jour le dossier sur la VM
-
-Après avoir téléchargé une nouvelle archive `tp-cits-vanet*.zip` :
-
-```bash
-bash ~/tp-cits-vanet/maj_tp.sh -n   # pour voir ce qui changerait
-bash ~/tp-cits-vanet/maj_tp.sh      # pour appliquer
-```
-
-Le script prend l'archive la plus récente des Téléchargements, ne touche ni au scénario généré, ni à la bibliothèque compilée, ni aux résultats, ni aux scripts des étudiants, sauvegarde chaque fichier remplacé dans `.sauvegardes/`, et recompile le module C++ s'il a changé.
 
