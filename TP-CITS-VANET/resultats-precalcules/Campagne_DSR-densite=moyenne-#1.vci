@@ -1,0 +1,206 @@
+file 27198 1796511743                                           
+version 3
+run Campagne_DSR-6-20261206-00:01:42-3125
+attr configname Campagne_DSR
+attr datetime 20261206-00:01:42
+attr datetimef 20261206-000142
+attr experiment Campagne_DSR
+attr inifile omnetpp.ini
+attr iterationvars $densite=moyenne
+attr iterationvarsd densite=moyenne
+attr iterationvarsf densite=moyenne-
+attr measurement $densite=moyenne
+attr network tpcits.CitsScenario
+attr processid 3125
+attr repetition 1
+attr replication #1
+attr resultdir ../resultats-precalcules
+attr runnumber 6
+attr seedset 6
+itervar densite moyenne
+config cmdenv-redirect-output true
+config image-path /home/etudiant/src/inet/images;/home/etudiant/src/veins/images;/home/etudiant/src/veins/subprojects/veins_inet/images
+config result-dir ../resultats-precalcules
+config extends "_DSR, _Campagne"
+config description "DSR : réactif, routage par la source (INETMANET, DSR-UU)"
+config *.manager.moduleType "\"inet.node.dsr.DsrRouter\""
+config *.rsu.typename inet.node.dsr.DsrRouter
+config repeat 5
+config *.monitor.logPerception "(1 == 0)"
+config *.manager.launchConfig "xmldoc(\"../scenario/merignac/merignac.moyenne.launchd.xml\")"
+config network tpcits.CitsScenario
+config *.rsu.mobility.typename StationaryMobility
+config *.rsu.mobility.initFromDisplayString false
+config *.rsu.mobility.initialX 1319.9m
+config *.rsu.mobility.initialY 1063.1m
+config *.rsu.mobility.initialZ 3m
+config cmdenv-express-mode true
+config cmdenv-status-frequency 10s
+config warmup-period 100s
+config *.monitor.warmup 100s
+config *.monitor.outputPrefix "\"../resultats-precalcules/Campagne_DSR-densite=moyenne-#1\""
+config *.node[*].app[1].packetSent.statistic-recording true
+config *.rsu.app[0].packetReceived.statistic-recording true
+config *.rsu.app[0].endToEndDelay.statistic-recording true
+config **.statistic-recording false
+config *.monitor.*.scalar-recording true
+config *.node[*].app[1].packetSent:count.scalar-recording true
+config *.rsu.app[0].packetReceived:count.scalar-recording true
+config *.rsu.app[0].endToEndDelay:histogram.scalar-recording true
+config *.rsu.app[0].endToEndDelay:vector.vector-recording true
+config **.scalar-recording false
+config **.vector-recording false
+config **.param-recording false
+config *.manager.updateInterval 0.1s
+config *.manager.host "\"localhost\""
+config *.manager.port 9999
+config *.manager.autoShutdown true
+config *.manager.moduleType "\"inet.node.inet.ManetRouter\""
+config *.node[*].mobility.typename VeinsInetMobility
+config **.wlan[*].opMode "\"p\""
+config **.wlan[*].radio.typename Ieee80211ScalarRadio
+config **.wlan[*].radio.bandName "\"5 GHz\""
+config **.wlan[*].radio.channelNumber 178
+config **.wlan[*].mac.**.rateSelection.*Bitrate "6 Mbps"
+config **.wlan[*].radio.transmitter.power 20mW
+config *.radioMedium.rangeFilter "\"communicationRange\""
+config *.radioMedium.analogModel.ignorePartialInterference true
+config *.radioMedium.sameTransmissionStartTimeCheck "\"ignore\""
+config *.node[*].wlan[*].radio.antenna.mobility.typename AttachedMobility
+config *.node[*].wlan[*].radio.antenna.mobility.mobilityModule "\"^.^.^.^.mobility\""
+config *.node[*].wlan[*].radio.antenna.mobility.offsetX -2.5m
+config *.node[*].wlan[*].radio.antenna.mobility.offsetZ 1.5m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMinX 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMaxX 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMinY 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMaxY 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMinZ 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMaxZ 0m
+config **.ipv4.configurator.typename HostAutoConfigurator
+config **.ipv4.configurator.interfaces "\"wlan0\""
+config **.ipv4.configurator.addressBase "\"10.0.0.0\""
+config **.ipv4.configurator.netmask "\"255.0.0.0\""
+config *.node[*].ipv4.configurator.mcastGroups "\"224.0.0.1\""
+config *.node[*].numApps "((ancestorIndex(0) + 1) % (\"moyenne\" == \"faible\" ? 5 : (\"moyenne\" == \"moyenne\" ? 10 : 20)) == 0 && simTime() < 199s) ? 2 : 1"
+config *.node[*].app[1].stopTime 200s
+config sim-time-limit 205s
+config *.node[*].app[0].typename UdpBasicApp
+config *.node[*].app[0].packetName "\"CitsPerception-\" + string(ancestorIndex(1))"
+config *.node[*].app[0].destAddresses "\"224.0.0.1\""
+config *.node[*].app[0].multicastInterface "\"wlan0\""
+config *.node[*].app[0].joinLocalMulticastGroups true
+config *.node[*].app[0].timeToLive 1
+config *.node[*].app[0].localPort 2000
+config *.node[*].app[0].destPort 2000
+config *.node[*].app[0].messageLength 300B
+config *.node[*].app[0].sendInterval 0.5s
+config *.node[*].app[0].startTime "simTime() + uniform(0s, 0.5s)"
+config *.node[*].app[1].typename UdpBasicApp
+config *.node[*].app[1].packetName "\"CitsData\""
+config *.node[*].app[1].destAddresses "\"rsu\""
+config *.node[*].app[1].destPort 1000
+config *.node[*].app[1].messageLength 512B
+config *.node[*].app[1].sendInterval 0.5s
+config *.node[*].app[1].startTime "max(100s, simTime()) + uniform(0s, 0.5s)"
+config *.rsu.numApps 1
+config *.rsu.app[0].typename UdpSink
+config *.rsu.app[0].localPort 1000
+
+vector 0 CitsScenario.rsu.app[0] packetReceived:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetReceived
+attr title "packets received, packetBytes"
+vector 1 CitsScenario.rsu.app[0] endToEndDelay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source dataAge(packetReceived)
+attr title "end-to-end delay"
+attr unit s
+vector 2 CitsScenario.node[9].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 3 CitsScenario.node[19].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 4 CitsScenario.node[29].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 5 CitsScenario.node[39].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 6 CitsScenario.node[49].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 7 CitsScenario.node[59].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 8 CitsScenario.node[69].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 9 CitsScenario.node[79].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 10 CitsScenario.node[89].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 11 CitsScenario.node[99].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 12 CitsScenario.node[109].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 13 CitsScenario.node[119].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 14 CitsScenario.node[129].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 15 CitsScenario.node[139].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 16 CitsScenario.node[149].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 17 CitsScenario.node[159].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 18 CitsScenario.node[169].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+1	8948 18249 1146407 9437732 100.445212517836 199.998824493425 437 0.000808007207 2.00373059487 11.042901478107 11.473738473637
+

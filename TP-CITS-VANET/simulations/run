@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Lance une simulation du TP depuis le dossier simulations/.
+#   ./run -u Cmdenv -c AODV          (sans interface graphique)
+#   ./run -u Qtenv  -c AODV          (avec interface graphique)
+#   opp_runall -j2 ./run -u Cmdenv -c Campagne_AODV   (campagne, 2 runs en parallèle)
+#
+# veins_launchd doit tourner dans un autre terminal :
+#   ~/src/veins/bin/veins_launchd -vv -c sumo        (ou -c sumo-gui)
+#
+# Les logiciels sont cherchés dans ~/src ; autre emplacement : CITS_SRC=/chemin ./run ...
+
+SRC="${CITS_SRC:-$HOME/src}"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+cd "$HERE" || exit 1
+
+EXCL=""
+if [ -f "$SRC/inet/.nedexclusions" ]; then
+  EXCL="$(grep -v '^\s*$' "$SRC/inet/.nedexclusions" | paste -sd';' -)"
+fi
+
+exec opp_run \
+  -l "$SRC/inet/src/INET" \
+  -l "$SRC/veins/src/veins" \
+  -l "$SRC/veins/subprojects/veins_inet/src/veins_inet" \
+  -l "$HERE/src/tpcits" \
+  -n "$SRC/inet/src;$SRC/veins/src/veins;$SRC/veins/subprojects/veins_inet/src/veins_inet;$HERE/src" \
+  ${EXCL:+-x "$EXCL"} \
+  --image-path="$SRC/inet/images;$SRC/veins/images;$SRC/veins/subprojects/veins_inet/images" \
+  "$@"

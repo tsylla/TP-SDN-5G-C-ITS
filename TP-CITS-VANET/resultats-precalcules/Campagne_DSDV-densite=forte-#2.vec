@@ -1,0 +1,366 @@
+version 3
+run Campagne_DSDV-12-20261206-04:53:52-3584
+attr configname Campagne_DSDV
+attr datetime 20261206-04:53:52
+attr datetimef 20261206-045352
+attr experiment Campagne_DSDV
+attr inifile omnetpp.ini
+attr iterationvars $densite=forte
+attr iterationvarsd densite=forte
+attr iterationvarsf densite=forte-
+attr measurement $densite=forte
+attr network tpcits.CitsScenario
+attr processid 3584
+attr repetition 2
+attr replication #2
+attr resultdir ../resultats-precalcules
+attr runnumber 12
+attr seedset 12
+itervar densite forte
+config cmdenv-redirect-output true
+config image-path /home/etudiant/src/inet/images;/home/etudiant/src/veins/images;/home/etudiant/src/veins/subprojects/veins_inet/images
+config result-dir ../resultats-precalcules
+config extends "_DSDV, _Campagne"
+config description "DSDV : proactif, vecteur de distance (INET)"
+config **.routing.typename inet.routing.dsdv.Dsdv
+config repeat 5
+config *.monitor.logPerception "(2 == 0)"
+config *.manager.launchConfig "xmldoc(\"../scenario/merignac/merignac.forte.launchd.xml\")"
+config network tpcits.CitsScenario
+config *.rsu.mobility.typename StationaryMobility
+config *.rsu.mobility.initFromDisplayString false
+config *.rsu.mobility.initialX 1319.9m
+config *.rsu.mobility.initialY 1063.1m
+config *.rsu.mobility.initialZ 3m
+config cmdenv-express-mode true
+config cmdenv-status-frequency 10s
+config warmup-period 100s
+config *.monitor.warmup 100s
+config *.monitor.outputPrefix "\"../resultats-precalcules/Campagne_DSDV-densite=forte-#2\""
+config *.node[*].app[1].packetSent.statistic-recording true
+config *.rsu.app[0].packetReceived.statistic-recording true
+config *.rsu.app[0].endToEndDelay.statistic-recording true
+config **.statistic-recording false
+config *.monitor.*.scalar-recording true
+config *.node[*].app[1].packetSent:count.scalar-recording true
+config *.rsu.app[0].packetReceived:count.scalar-recording true
+config *.rsu.app[0].endToEndDelay:histogram.scalar-recording true
+config *.rsu.app[0].endToEndDelay:vector.vector-recording true
+config **.scalar-recording false
+config **.vector-recording false
+config **.param-recording false
+config *.manager.updateInterval 0.1s
+config *.manager.host "\"localhost\""
+config *.manager.port 9999
+config *.manager.autoShutdown true
+config *.manager.moduleType "\"inet.node.inet.ManetRouter\""
+config *.node[*].mobility.typename VeinsInetMobility
+config **.wlan[*].opMode "\"p\""
+config **.wlan[*].radio.typename Ieee80211ScalarRadio
+config **.wlan[*].radio.bandName "\"5 GHz\""
+config **.wlan[*].radio.channelNumber 178
+config **.wlan[*].mac.**.rateSelection.*Bitrate "6 Mbps"
+config **.wlan[*].radio.transmitter.power 20mW
+config *.radioMedium.rangeFilter "\"communicationRange\""
+config *.radioMedium.analogModel.ignorePartialInterference true
+config *.radioMedium.sameTransmissionStartTimeCheck "\"ignore\""
+config *.node[*].wlan[*].radio.antenna.mobility.typename AttachedMobility
+config *.node[*].wlan[*].radio.antenna.mobility.mobilityModule "\"^.^.^.^.mobility\""
+config *.node[*].wlan[*].radio.antenna.mobility.offsetX -2.5m
+config *.node[*].wlan[*].radio.antenna.mobility.offsetZ 1.5m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMinX 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMaxX 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMinY 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMaxY 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMinZ 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMaxZ 0m
+config **.ipv4.configurator.typename HostAutoConfigurator
+config **.ipv4.configurator.interfaces "\"wlan0\""
+config **.ipv4.configurator.addressBase "\"10.0.0.0\""
+config **.ipv4.configurator.netmask "\"255.0.0.0\""
+config *.node[*].ipv4.configurator.mcastGroups "\"224.0.0.1\""
+config *.node[*].numApps "((ancestorIndex(0) + 2) % (\"forte\" == \"faible\" ? 5 : (\"forte\" == \"moyenne\" ? 10 : 20)) == 0 && simTime() < 199s) ? 2 : 1"
+config *.node[*].app[1].stopTime 200s
+config sim-time-limit 205s
+config *.node[*].app[0].typename UdpBasicApp
+config *.node[*].app[0].packetName "\"CitsPerception-\" + string(ancestorIndex(1))"
+config *.node[*].app[0].destAddresses "\"224.0.0.1\""
+config *.node[*].app[0].multicastInterface "\"wlan0\""
+config *.node[*].app[0].joinLocalMulticastGroups true
+config *.node[*].app[0].timeToLive 1
+config *.node[*].app[0].localPort 2000
+config *.node[*].app[0].destPort 2000
+config *.node[*].app[0].messageLength 300B
+config *.node[*].app[0].sendInterval 0.5s
+config *.node[*].app[0].startTime "simTime() + uniform(0s, 0.5s)"
+config *.node[*].app[1].typename UdpBasicApp
+config *.node[*].app[1].packetName "\"CitsData\""
+config *.node[*].app[1].destAddresses "\"rsu\""
+config *.node[*].app[1].destPort 1000
+config *.node[*].app[1].messageLength 512B
+config *.node[*].app[1].sendInterval 0.5s
+config *.node[*].app[1].startTime "max(100s, simTime()) + uniform(0s, 0.5s)"
+config *.rsu.numApps 1
+config *.rsu.app[0].typename UdpSink
+config *.rsu.app[0].localPort 1000
+
+vector 0 CitsScenario.rsu.app[0] packetReceived:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetReceived
+attr title "packets received, packetBytes"
+vector 1 CitsScenario.rsu.app[0] endToEndDelay:vector ETV
+attr interpolationmode none
+attr recordingmode vector
+attr source dataAge(packetReceived)
+attr title "end-to-end delay"
+attr unit s
+vector 2 CitsScenario.node[18].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 3 CitsScenario.node[38].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 4 CitsScenario.node[58].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 5 CitsScenario.node[78].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 6 CitsScenario.node[98].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 7 CitsScenario.node[118].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 8 CitsScenario.node[138].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 9 CitsScenario.node[158].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 10 CitsScenario.node[178].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 11 CitsScenario.node[198].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 12 CitsScenario.node[218].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 13 CitsScenario.node[238].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 14 CitsScenario.node[258].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 15 CitsScenario.node[278].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 16 CitsScenario.node[298].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+vector 17 CitsScenario.node[318].app[1] packetSent:vector(packetBytes) ETV
+attr interpolationmode none
+attr recordingmode vector(packetBytes)
+attr source packetSent
+attr title "packets sent, packetBytes"
+1	65401708	101.210356778662	1.00356096049
+1	65914294	101.411341587667	1.010548695809
+1	66024365	101.454790906742	0.540546691039
+1	66120607	101.49475009712	0.080505881417
+1	67119534	101.904355983351	0.003563091493
+1	67187391	101.929055214838	0.014810999135
+1	68629316	102.41665915383	0.015866261972
+1	70121808	102.95074568229	0.036501466587
+1	71353084	103.407083643393	0.006290751535
+1	71420359	103.428448511493	0.01420429579
+1	72827733	103.924093096939	0.023300205081
+1	72846793	103.931531025474	0.017286809771
+1	75631690	104.952314742748	0.038070527045
+1	79326974	106.222299672151	0.015503853979
+1	92440071	110.454034665175	0.238014181069
+1	93297534	110.725520322459	0.018724504287
+1	99570330	112.586429678049	2.06625688789
+1	178772397	132.137403587769	0.723159372066
+1	179063962	132.198320658011	0.284076442308
+1	182705081	132.922531416745	0.008287201042
+1	194991293	135.422126732401	0.007882516698
+1	289696885	152.965740272025	0.551496056322
+1	290965990	153.171356222887	0.257112007184
+1	295796764	153.922929591299	0.008685375596
+1	298958789	154.418731506265	0.004487290562
+1	302194473	154.915402400864	0.001158185161
+1	305484446	155.427889220349	0.013645004646
+1	308721561	155.915052469479	0.000808253776
+1	311943929	156.416441300671	0.002197084968
+1	315228455	156.915199277123	0.00095506142
+1	318444682	157.416841397916	0.002597182213
+1	321776072	157.920298384066	0.006054168363
+1	325039876	158.415090961267	0.000846745564
+1	328543818	158.927910309636	0.013666093933
+1	331794905	159.415611959326	0.001367743623
+1	335259302	159.923912541587	0.009668325884
+1	338765737	160.422425911702	0.008181695999
+1	342169160	160.915116657498	0.000872441795
+1	345571197	161.423853819515	0.009609603812
+1	349016557	161.925038825656	0.010794609953
+1	352451626	162.418745663691	0.004501447988
+1	355161314	162.807085270138	2.094577374222
+1	355174720	162.809152405999	1.596644510083
+1	355918132	162.922397594009	0.008153378306
+1	359267945	163.418689027603	0.0044448119
+1	362729548	163.918749840388	0.004505624685
+1	366259993	164.432748274043	0.01850405834
+1	369651644	164.91578878369	0.001544567987
+1	371856133	165.226148249331	0.013640353415
+1	373233915	165.415099913698	0.000855697995
+1	376826680	165.915335803268	0.001091587565
+1	380494026	166.418734924099	0.004490708396
+1	384118491	166.922723321935	0.008479106232
+1	387786704	167.43652179729	0.022277581587
+1	391348070	167.9195668217	0.005322605997
+1	395066290	168.417323141531	0.003078925828
+1	398824125	168.917212675642	0.002968459939
+1	402600036	169.415377943136	0.001133727433
+1	406533550	169.932861240595	0.018617024892
+1	410176448	170.42074662137	0.006502405667
+1	410572158	170.471432386879	3.258924490963
+1	411496946	170.592674423582	2.880166527666
+1	412478197	170.717409675936	1.00490178002
+1	413398922	170.833586740444	0.121078844528
+1	414053689	170.921286790957	0.007042575254
+1	416645417	171.259126796745	0.046618900829
+1	417923282	171.423919257107	0.009675041404
+1	420146365	171.714344943839	0.001837047923
+1	421674943	171.918578399849	0.004334184146
+1	424001148	172.220575251586	0.00806735567
+1	425484735	172.416699863777	0.002455648074
+1	427798526	172.716175395625	0.003667499709
+1	429411112	172.924404285429	0.010160069726
+1	431868348	173.258264398685	0.045756502769
+1	433076223	173.418693703609	0.004449487906
+1	435331461	173.715048516936	0.00254062102
+1	436958387	173.923361021551	0.009116805848
+1	439280228	174.218100344889	0.005592448973
+1	440916961	174.425767627882	0.011523412179
+1	443179668	174.727496979678	0.014989083762
+1	444732243	174.929202849583	0.01495863388
+1	447015333	175.21466996871	0.002162072794
+1	448658730	175.423212216734	0.008968001031
+1	450994233	175.717913527875	0.005405631959
+1	452539709	175.919295818806	0.005051603103
+1	454818047	176.213398882772	0.000890986856
+1	456448350	176.421157255686	0.006913039983
+1	458783356	176.714627304922	0.002119409006
+1	460426590	176.922121147856	0.007876932153
+1	460725656	176.960575568802	4.714968818063
+1	460796129	176.969392697762	4.223785947023
+1	461863322	177.105152299779	2.35954554904
+1	462722732	177.213321870992	0.000813975076
+1	464412593	177.429633027719	0.015388812016
+1	466752085	177.721489864419	0.008981968503
+1	468338223	177.923696575628	0.009452359925
+1	470612672	178.213972684311	0.001464788395
+1	472233658	178.423753962823	0.00950974712
+1	474593175	178.720145188863	0.007637292947
+1	476220658	178.922529825028	0.008285609325
+1	478473122	179.214001411731	0.001493515815
+1	480140086	179.422975704183	0.00873148848
+1	482540405	179.719776639171	0.007268743255
+1	484102538	179.915363819042	0.001119603339
+1	486478986	180.21919483651	0.006686940594
+1	488124422	180.420468550763	0.00622433506
+1	490453556	180.713670117961	0.001162222045
+1	492157180	180.928598453913	0.01435423821
+1	494469205	181.216910062702	0.004402166786
+1	496069652	181.417054272381	0.002810056678
+1	498517395	181.723902649446	0.01139475353
+1	500125785	181.916244735257	0.002000519554
+1	502965449	182.268806822421	0.056298926505
+1	504167056	182.416550452423	0.00230623672
+1	506572931	182.718217791322	0.005709895406
+1	508223111	182.921636949995	0.007392734292
+1	510922158	183.253687951057	0.041180055141
+1	512328976	183.421049093805	0.006804878102
+1	514860978	183.73101773951	0.018509843594
+1	516389207	183.917712304806	0.003468089103
+1	518823849	184.218042077673	0.005534181757
+1	520384304	184.415100554798	0.000856339095
+1	522944397	184.720063739047	0.007555843131
+1	524583093	184.917933077973	0.00368886227
+1	527134213	185.220189226666	0.00768133075
+1	528805436	185.416925465112	0.002681249409
+1	531309180	185.715334980776	0.00282708486
+1	533033982	185.916620779234	0.002376563531
+1	535563976	186.21332487598	0.000816980064
+1	537376403	186.428416647763	0.01417243206
+1	539823422	186.720615196369	0.008107300453
+1	541567360	186.922065507223	0.00782129152
+1	544627243	187.276655828491	0.064147932575
+1	546384788	187.48140896653	0.067164750827
+1	548495707	187.734121305941	0.021613410025
+1	550053668	187.920403435812	0.006159220109
+1	552606955	188.217521977949	0.005014082033
+1	555527474	188.553664967517	0.139420751814
+1	556892247	188.713425927931	0.000918032015
+1	558611311	188.915303996105	0.001059780402
+1	561194555	189.218913210607	0.006405314691
+1	565167266	189.68312182239	0.268877606687
+1	565687561	189.743067733674	0.030559837758
+1	567261960	189.91751744237	0.003273226667
+1	569863776	190.221345166281	0.008837270365
+1	571917293	190.44749261149	0.033248395787
+1	574332836	190.71747940259	0.004971506674
+1	576435803	190.96337574688	0.049131531177
+1	578627680	191.21495768109	0.002449785174
+1	581265838	191.501270633714	0.087026418011
+1	583250818	191.722553373561	0.010045477645
+1	585109824	191.937303620546	0.023059404843
+1	587522982	192.216096113512	0.003588217596
+1	589304126	192.421913431733	0.00766921603
+1	591933470	192.718546316071	0.006038420155
+1	593916507	192.939556250806	0.025312035103
+1	596400138	193.220143742118	0.007635846202
+1	598395125	193.441244073309	0.026999857606
+1	600935957	193.719192872782	0.006684976866
+1	603067923	193.951129616049	0.036885400346
+1	605471870	194.213551996172	0.001044100256
+1	607355334	194.427663900018	0.013419684315
+1	609978823	194.718147563816	0.0056396679
+1	611798631	194.921307446225	0.007063230522
+1	614790257	195.243659627638	0.031151731722
+1	618814494	195.714392394048	0.001884498132
+1	623103839	196.213456890172	0.000948994256
+1	627690434	196.729851636722	0.017343740806
+

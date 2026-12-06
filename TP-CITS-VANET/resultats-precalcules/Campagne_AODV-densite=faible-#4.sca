@@ -1,0 +1,291 @@
+version 3
+run Campagne_AODV-4-20261205-23:53:12-2859
+attr configname Campagne_AODV
+attr datetime 20261205-23:53:12
+attr datetimef 20261205-235312
+attr experiment Campagne_AODV
+attr inifile omnetpp.ini
+attr iterationvars $densite=faible
+attr iterationvarsd densite=faible
+attr iterationvarsf densite=faible-
+attr measurement $densite=faible
+attr network tpcits.CitsScenario
+attr processid 2859
+attr repetition 4
+attr replication #4
+attr resultdir ../resultats-precalcules
+attr runnumber 4
+attr seedset 4
+itervar densite faible
+config cmdenv-redirect-output true
+config image-path /home/etudiant/src/inet/images;/home/etudiant/src/veins/images;/home/etudiant/src/veins/subprojects/veins_inet/images
+config result-dir ../resultats-precalcules
+config extends "_AODV, _Campagne"
+config description "AODV : réactif, routage saut par saut (INET)"
+config **.routingApp.typename inet.routing.aodv.Aodv
+config repeat 5
+config *.monitor.logPerception "(4 == 0)"
+config *.manager.launchConfig "xmldoc(\"../scenario/merignac/merignac.faible.launchd.xml\")"
+config network tpcits.CitsScenario
+config *.rsu.mobility.typename StationaryMobility
+config *.rsu.mobility.initFromDisplayString false
+config *.rsu.mobility.initialX 1319.9m
+config *.rsu.mobility.initialY 1063.1m
+config *.rsu.mobility.initialZ 3m
+config cmdenv-express-mode true
+config cmdenv-status-frequency 10s
+config warmup-period 100s
+config *.monitor.warmup 100s
+config *.monitor.outputPrefix "\"../resultats-precalcules/Campagne_AODV-densite=faible-#4\""
+config *.node[*].app[1].packetSent.statistic-recording true
+config *.rsu.app[0].packetReceived.statistic-recording true
+config *.rsu.app[0].endToEndDelay.statistic-recording true
+config **.statistic-recording false
+config *.monitor.*.scalar-recording true
+config *.node[*].app[1].packetSent:count.scalar-recording true
+config *.rsu.app[0].packetReceived:count.scalar-recording true
+config *.rsu.app[0].endToEndDelay:histogram.scalar-recording true
+config *.rsu.app[0].endToEndDelay:vector.vector-recording true
+config **.scalar-recording false
+config **.vector-recording false
+config **.param-recording false
+config *.manager.updateInterval 0.1s
+config *.manager.host "\"localhost\""
+config *.manager.port 9999
+config *.manager.autoShutdown true
+config *.manager.moduleType "\"inet.node.inet.ManetRouter\""
+config *.node[*].mobility.typename VeinsInetMobility
+config **.wlan[*].opMode "\"p\""
+config **.wlan[*].radio.typename Ieee80211ScalarRadio
+config **.wlan[*].radio.bandName "\"5 GHz\""
+config **.wlan[*].radio.channelNumber 178
+config **.wlan[*].mac.**.rateSelection.*Bitrate "6 Mbps"
+config **.wlan[*].radio.transmitter.power 20mW
+config *.radioMedium.rangeFilter "\"communicationRange\""
+config *.radioMedium.analogModel.ignorePartialInterference true
+config *.radioMedium.sameTransmissionStartTimeCheck "\"ignore\""
+config *.node[*].wlan[*].radio.antenna.mobility.typename AttachedMobility
+config *.node[*].wlan[*].radio.antenna.mobility.mobilityModule "\"^.^.^.^.mobility\""
+config *.node[*].wlan[*].radio.antenna.mobility.offsetX -2.5m
+config *.node[*].wlan[*].radio.antenna.mobility.offsetZ 1.5m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMinX 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMaxX 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMinY 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMaxY 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMinZ 0m
+config *.node[*].wlan[*].radio.antenna.mobility.constraintAreaMaxZ 0m
+config **.ipv4.configurator.typename HostAutoConfigurator
+config **.ipv4.configurator.interfaces "\"wlan0\""
+config **.ipv4.configurator.addressBase "\"10.0.0.0\""
+config **.ipv4.configurator.netmask "\"255.0.0.0\""
+config *.node[*].ipv4.configurator.mcastGroups "\"224.0.0.1\""
+config *.node[*].numApps "((ancestorIndex(0) + 4) % (\"faible\" == \"faible\" ? 5 : (\"faible\" == \"moyenne\" ? 10 : 20)) == 0 && simTime() < 199s) ? 2 : 1"
+config *.node[*].app[1].stopTime 200s
+config sim-time-limit 205s
+config *.node[*].app[0].typename UdpBasicApp
+config *.node[*].app[0].packetName "\"CitsPerception-\" + string(ancestorIndex(1))"
+config *.node[*].app[0].destAddresses "\"224.0.0.1\""
+config *.node[*].app[0].multicastInterface "\"wlan0\""
+config *.node[*].app[0].joinLocalMulticastGroups true
+config *.node[*].app[0].timeToLive 1
+config *.node[*].app[0].localPort 2000
+config *.node[*].app[0].destPort 2000
+config *.node[*].app[0].messageLength 300B
+config *.node[*].app[0].sendInterval 0.5s
+config *.node[*].app[0].startTime "simTime() + uniform(0s, 0.5s)"
+config *.node[*].app[1].typename UdpBasicApp
+config *.node[*].app[1].packetName "\"CitsData\""
+config *.node[*].app[1].destAddresses "\"rsu\""
+config *.node[*].app[1].destPort 1000
+config *.node[*].app[1].messageLength 512B
+config *.node[*].app[1].sendInterval 0.5s
+config *.node[*].app[1].startTime "max(100s, simTime()) + uniform(0s, 0.5s)"
+config *.rsu.numApps 1
+config *.rsu.app[0].typename UdpSink
+config *.rsu.app[0].localPort 1000
+
+scalar CitsScenario.node[11].app[1] packetSent:count 53
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[6].app[1] packetSent:count 127
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[51].app[1] packetSent:count 114
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[31].app[1] packetSent:count 200
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.monitor txData:count 9212
+scalar CitsScenario.monitor txData:bytes 5250840
+scalar CitsScenario.monitor txPerception:count 12373
+scalar CitsScenario.monitor txPerception:bytes 4429534
+scalar CitsScenario.monitor txRouting:count 5069
+scalar CitsScenario.monitor txRouting:bytes 408082
+scalar CitsScenario.monitor txMacControl:count 7867
+scalar CitsScenario.monitor txMacControl:bytes 110138
+scalar CitsScenario.monitor txArp:count 1034
+scalar CitsScenario.monitor txArp:bytes 59972
+scalar CitsScenario.monitor txRouting:aodv::Rerr 229
+scalar CitsScenario.monitor txRouting:aodv::Rrep 1747
+scalar CitsScenario.monitor txRouting:aodv::Rreq 3093
+scalar CitsScenario.monitor perceptionReceptions:count 0
+scalar CitsScenario.rsu.app[0] packetReceived:count 2253
+attr interpolationmode none
+attr recordingmode count
+attr source packetReceived
+attr title "packets received, count"
+statistic CitsScenario.rsu.app[0] endToEndDelay:histogram
+field count 2253
+field mean 0.18619804401333
+field stddev 0.77846703607132
+field min 0.000808517191
+field max 7.41217067797
+field sum 419.50419316204
+field sqrsum 1442.8474661364
+attr interpolationmode none
+attr recordingmode histogram
+attr source dataAge(packetReceived)
+attr title "end-to-end delay"
+attr unit s
+bin	-inf	0
+bin	0	2048
+bin	0.125	0
+bin	0.25	49
+bin	0.375	6
+bin	0.5	5
+bin	0.625	1
+bin	0.75	19
+bin	0.875	10
+bin	1	5
+bin	1.125	0
+bin	1.25	3
+bin	1.375	11
+bin	1.5	5
+bin	1.625	0
+bin	1.75	2
+bin	1.875	9
+bin	2	4
+bin	2.125	0
+bin	2.25	0
+bin	2.375	11
+bin	2.5	2
+bin	2.625	0
+bin	2.75	1
+bin	2.875	9
+bin	3	1
+bin	3.125	0
+bin	3.25	1
+bin	3.375	10
+bin	3.5	1
+bin	3.625	0
+bin	3.75	1
+bin	3.875	10
+bin	4	1
+bin	4.125	0
+bin	4.25	1
+bin	4.375	11
+bin	4.5	0
+bin	4.625	0
+bin	4.75	1
+bin	4.875	4
+bin	5	0
+bin	5.125	0
+bin	5.25	0
+bin	5.375	3
+bin	5.5	0
+bin	5.625	0
+bin	5.75	0
+bin	5.875	2
+bin	6	0
+bin	6.125	0
+bin	6.25	0
+bin	6.375	2
+bin	6.5	0
+bin	6.625	0
+bin	6.75	0
+bin	6.875	2
+bin	7	0
+bin	7.125	0
+bin	7.25	0
+bin	7.375	2
+bin	7.5	0
+scalar CitsScenario.node[1].app[1] packetSent:count 200
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[16].app[1] packetSent:count 200
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[21].app[1] packetSent:count 200
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[26].app[1] packetSent:count 200
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[36].app[1] packetSent:count 200
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[41].app[1] packetSent:count 200
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[46].app[1] packetSent:count 192
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[56].app[1] packetSent:count 148
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[61].app[1] packetSent:count 128
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[66].app[1] packetSent:count 104
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[71].app[1] packetSent:count 84
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[76].app[1] packetSent:count 60
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[81].app[1] packetSent:count 40
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+scalar CitsScenario.node[86].app[1] packetSent:count 12
+attr interpolationmode none
+attr recordingmode count
+attr source packetSent
+attr title "packets sent, count"
+
