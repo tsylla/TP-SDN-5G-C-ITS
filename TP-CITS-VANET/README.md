@@ -4,7 +4,7 @@ Travaux pratiques sur les réseaux ad hoc véhiculaires (VANETs) par couplage **
 
 > Dept Télécom, S9 RSC 2026 - 2027
 
-## Res
+## Responsable du cours
 
 * **Hasnaa Aniss** - hasnaa.aniss@univ-eiffel.fr
 * **Tidiane Sylla** - tidiane.sylla@univ-eiffel.fr 
